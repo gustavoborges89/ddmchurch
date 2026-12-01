@@ -1230,15 +1230,25 @@ button {
   grid-row: 2 !important;
 }
 
-@media (max-width: 760px) {
+/* FINAL MOBILE FIX - MINISTRY GRID */
+@media screen and (max-width: 760px) {
   .ministries-section .ministry-grid {
-    grid-template-columns: 1fr !important;
-    grid-template-rows: auto !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto !important;
+    grid-auto-flow: row !important;
+    grid-auto-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
   }
 
-  .ministries-section .ministry-card {
-    grid-column: 1 !important;
+  .ministries-section .ministry-grid > .ministry-card {
+    grid-column: 1 / -1 !important;
     grid-row: auto !important;
+    grid-area: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 280px !important;
     min-height: 280px !important;
   }
 }
@@ -1580,5 +1590,27 @@ button {
 
   .children-ministry .children-content {
     margin-top: 30px;
+  }
+}
+/* MOBILE - MINISTRY CARDS FINAL FIX */
+@media screen and (max-width: 760px) {
+  .ministries-section .ministry-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-flow: row !important;
+    width: 100% !important;
+    gap: 18px !important;
+  }
+
+  .ministries-section .ministry-grid .ministry-card {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    grid-area: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: 280px !important;
+    min-height: 280px !important;
+    justify-self: stretch !important;
   }
 }
