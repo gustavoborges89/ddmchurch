@@ -1,26 +1,1584 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --black: #080808;
+  --gold: #d6ad35;
+  --white: #f8f7f3;
+  --muted: #aaa69b;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+.site-header {
+  min-height: 100px;
+  padding: 10px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  background: #080808;
+  border-bottom: 1px solid rgba(214, 173, 53, .2);
+  position: relative;
+  z-index: 10;
+}
+
+.brand img {
+  display: block;
+  width: 100px;
+  height: auto;
+  object-fit: contain;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.desktop-nav a {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #dedbd3;
+  transition: color .2s;
+}
+
+.desktop-nav a:hover {
+  color: var(--gold);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.language {
+  border: 0;
+  background: transparent;
+  color: #777;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.language.active {
+  color: var(--gold);
+}
+
+.language-divider {
+  color: #555;
+}
+
+.header-visit {
+  padding: 13px 17px;
+  margin-left: 10px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.header-visit span {
+  margin-left: 10px;
+}
+
+
+.hero {
+  min-height: 680px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 90px 9%;
+  overflow: hidden;
+  background: #080808;
+}
+
+.hero-image {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: auto !important;
+  width: 82% !important;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: 45% 35%;
+
+  z-index: 0;
+}
+
+.hero::after {
+
+  position: absolute;
+  right: 12%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(214, 173, 53, .10);
+  font-size: clamp(220px, 35vw, 480px);
+  font-family: Georgia, serif;
+  pointer-events: none;
+}
+
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+      #080808 0%,
+      #080808 15%,
+      rgba(8, 8, 8, 0.95) 27%,
+      rgba(8, 8, 8, 0.70) 42%,
+      rgba(8, 8, 8, 0.20) 62%,
+      transparent 80%);
+}
+
+
+.hero-glow {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  right: 12%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid rgba(214, 173, 53, .25);
+  border-radius: 50%;
+  box-shadow: 0 0 100px rgba(214, 173, 53, .08);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.gold-line {
+  display: inline-block;
+  width: 35px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero h1 {
+  margin: 28px 0 20px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(55px, 8vw, 100px);
+  line-height: .98;
+  font-weight: 600;
+  letter-spacing: -3px;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero-content>p {
+  max-width: 510px;
+  color: #c1beb6;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.button-gold,
+.button-outline {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding: 17px 23px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  transition: .25s;
+}
+
+.button-gold {
+  background: var(--gold);
+  color: #100e08;
+}
+
+.button-gold:hover {
+  background: #f0cc5d;
+  transform: translateY(-2px);
+}
+
+.button-outline {
+  border: 1px solid rgba(255, 255, 255, .4);
+  color: white;
+}
+
+.button-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 30px;
+  left: 9%;
+  right: 9%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #aaa69b;
+  font-size: 9px;
+  letter-spacing: 2px;
+  z-index: 2;
+}
+
+.hero-cross {
+  color: var(--gold);
+  font-size: 20px;
+}
+
+.services {
+  padding: 95px 9%;
+  background: #f6f4ef;
+  color: #171612;
+}
+
+.section-heading {
+  text-align: center;
+}
+
+
+.section-heading .eyebrow {
+  justify-content: center;
+}
+
+.section-heading h2 {
+  margin: 18px 0 45px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 52px);
+}
+
+/* ONLINE SERVICE DAYS */
+.service-days-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 60px auto;
+}
+
+.service-day-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 50px 30px;
+  text-align: center;
+  background: #eeece6;
+  border: 1px solid rgba(214, 173, 53, .35);
+  border-bottom: 3px solid var(--gold);
+}
+
+.service-day-card .service-day {
+  color: #a68120;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+}
+
+.service-day-card strong {
+  display: block;
+  margin: 12px 0 5px;
+  font-size: 30px;
+}
+
+.service-day-card .service-location {
+  display: block;
+  margin-bottom: 22px;
+}
+
+.about-section {
+  padding: 85px 8%;
+  position: relative;
+  overflow: hidden;
+  background: #f6f4ef;
+  color: #171612;
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.about-content {
+  position: relative;
+  max-width: 650px;
+  width: 100%;
+  min-width: 0;
+  z-index: 1;
+}
+
+.about-image {
+  width: 100%;
+  min-width: 0;
+  height: 520px;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+}
+
+
+.about-image {
+  position: relative;
+}
+
+.about-image-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: linear-gradient(to top,
+      rgba(0, 0, 0, 0.85),
+      transparent);
+  color: white;
+}
+
+.about-image-caption span {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.about-image-caption strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .about-section {
+    grid-template-columns: 1fr;
+    padding: 75px 7%;
+    gap: 35px;
+  }
+
+  .about-image {
+    height: 350px;
+  }
+}
+
+
+.about-decoration {
+  position: absolute;
+  right: 5%;
+  top: 5%;
+  color: rgba(214, 173, 53, .055);
+  font-family: 'Playfair Display', serif;
+  font-size: 230px;
+  font-weight: 700;
+}
+
+
+
+.about-content h2 {
+  margin: 25px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 7vw, 70px);
+}
+
+.about-content>p {
+  color: #aaa69b;
+  line-height: 2;
+  max-width: 600px;
+  font-size: 15px;
+}
+
+.vision-block {
+  margin-top: 40px;
+  padding: 25px 30px;
+  background: #171612;
+  border-left: 4px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vision-block span {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.vision-block strong {
+  color: white;
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+}
+
+.ministries-section {
+  padding: 100px 8%;
+  background: #f6f4ef;
+  color: #171612;
+}
+
+.ministry-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-rows: repeat(2, 260px);
+  gap: 20px;
+  max-width: 1250px;
+  margin: 50px auto 0;
+}
+
+.ministry-card {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: white;
+  border-bottom: 3px solid var(--gold);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: transform .35s ease;
+}
+
+.ministry-card:first-child {
+  grid-row: 1 / 3;
+}
+
+.ministry-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,.85),
+    rgba(0,0,0,.05) 75%
+  );
+  pointer-events: none;
+}
+
+.ministry-card > span,
+.ministry-card-content {
+  position: relative;
+  z-index: 1;
+}
+
+.ministry-card:hover {
+  transform: translateY(-5px);
+}
+
+.ministry-card h3 {
+  font-size: 32px;
+}
+
+@media (max-width: 760px) {
+  .ministry-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .ministry-card,
+  .ministry-card:first-child {
+    grid-row: auto;
+    min-height: 280px;
+  }
+}
+
+.ministry-card {
+  min-height: 290px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(145deg, #26221a, #090909);
+  color: white;
+  border-bottom: 3px solid var(--gold);
+  transition: transform .25s;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-blend-mode: multiply;
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+.ministry-1 {
+  background-position: center 45%;
+}
+
+.ministry-2 {
+  background-position: center 35%;
+}
+
+.ministry-3 {
+  background-position: center 50% !important;
+  background-size: 100% 100% !important;
+  filter: blur(0.4px);
+}
+
+.ministry-card:hover {
+  transform: translateY(-7px);
+}
+
+.ministry-card>span {
+  color: var(--gold);
+  font-size: 12px;
+  margin-bottom: auto;
+}
+
+.ministry-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+}
+
+.ministry-card a {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.ministry-card.community-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.ministry-card.community-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  filter: blur(1px);
+  z-index: -1;
+}
+
+.ministry-2 {
+  background: linear-gradient(145deg, #393022, #11100d);
+}
+
+.ministry-3 {
+  background: linear-gradient(145deg, #252525, #090909);
+}
+
+.ministry-card.community-card .ministry-card-content {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.visit-section {
+  padding: 100px 8%;
+  text-align: center;
+  background: radial-gradient(ellipse at center, #28200f, #080808 70%);
+}
+
+.visit-section .eyebrow {
+  justify-content: center;
+}
+
+.visit-section h2 {
+  max-width: 800px;
+  margin: 25px auto 35px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 6vw, 65px);
+}
+
+@media (max-width: 1050px) {
+  .desktop-nav {
+    gap: 12px;
+  }
+
+  .desktop-nav a {
+    font-size: 9px;
+  }
+
+  .header-visit {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    min-height: 80px;
+    padding: 8px 5%;
+    flex-wrap: wrap;
+  }
+
+  .brand img {
+    width: 80px;
+  }
+
+  .desktop-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding: 12px 0;
+    gap: 20px;
+  }
+
+  .desktop-nav a {
+    white-space: nowrap;
+  }
+
+  .hero {
+    min-height: 620px;
+    padding: 75px 7%;
+  }
+
+  .hero::before {
+    background: linear-gradient(90deg,
+        rgba(8, 8, 8, 0.94) 0%,
+        rgba(8, 8, 8, 0.78) 45%,
+        rgba(8, 8, 8, 0.35) 100%);
+  }
+
+  .hero-bottom {
+    left: 7%;
+    right: 7%;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .services,
+  .ministries-section {
+    padding: 75px 7%;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-item+.service-item {
+    border-left: 0;
+    border-top: 1px solid #d8d2c4;
+  }
+
+  .about-section {
+    padding: 85px 8%;
+  }
+
+  .about-decoration {
+    font-size: 120px;
+  }
+
+  .ministry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ministry-card {
+    min-height: 230px;
+  }
+
+  .visit-section {
+    padding: 80px 7%;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero h1 {
+    font-size: 52px;
+  }
+
+  .hero-content>p {
+    font-size: 13px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-bottom span:first-child {
+    max-width: 100px;
+  }
+}
+
+/* CONNECT WITH US */
+.instagram-section {
+  background: var(--black);
+  padding: 90px 7%;
+}
+
+.instagram-section .footer-social {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1000px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.instagram-section .footer-social > strong {
+  grid-column: 1 / -1;
+  color: var(--gold);
+  font-size: 16px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.instagram-section .footer-social > a {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 22px;
+  width: 100%;
+  min-height: 125px;
+  padding: 28px 32px;
+  background: #111;
+  border: 1px solid rgba(214, 173, 53, .35);
+  border-bottom: 3px solid var(--gold);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  transition: background .3s ease, border-color .3s ease, transform .3s ease;
+}
+
+.instagram-section .footer-social > a:hover {
+  background: #19160e;
+  border-color: var(--gold);
+  transform: translateY(-5px);
+}
+
+.instagram-section .footer-social > a svg {
+  display: block;
+  width: 38px;
+  height: 38px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.instagram-section .footer-social > a span {
+  color: var(--white);
+}
+
+/* ONLINE CONTACT DETAILS */
+
+.online-contact {
+  max-width: 650px;
+  margin: 35px auto 0;
+  padding: 30px;
+  border: 1px solid rgba(214, 173, 53, 0.35);
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.online-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.online-heading strong {
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.online-heading span:last-child {
+  color: #ccc;
+  font-size: 14px;
+}
+
+.online-icon {
+  color: var(--gold);
+  font-size: 22px;
+}
+
+.online-times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.online-times div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 10px;
+  border-top: 1px solid rgba(214, 173, 53, 0.4);
+}
+
+.online-times strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  color: white;
+}
+
+.online-times span,
+.online-contact small {
+  color: #aaa69b;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .online-times {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* FOOTER */
+.site-footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 75px 8% 25px;
+  border-top: 1px solid rgba(214, 173, 53, .25);
+}
+
+.site-footer .footer-main {
+  display: grid;
+  grid-template-columns: 1.2fr 1.5fr .8fr .8fr;
+  align-items: start;
+  gap: 40px;
+  padding-bottom: 65px;
+  text-align: left;
+}
+
+.site-footer .footer-brand img {
+  display: block;
+  width: 110px;
+  height: auto;
+  margin-bottom: 18px;
+  object-fit: contain;
+}
+
+.footer-brand h3 {
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin: 18px 0 8px;
+}
+
+.footer-brand span,
+.footer-links strong,
+.site-footer .footer-social strong {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.footer-message h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  margin: 0 0 15px;
+}
+
+.footer-message p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.site-footer .footer-links,
+.site-footer .footer-social {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 14px;
+}
+
+.site-footer .footer-links a,
+.site-footer .footer-social a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 1px;
+  transition: color .3s ease, transform .3s ease;
+}
+
+.site-footer .footer-links a:hover,
+.site-footer .footer-social a:hover {
+  color: var(--gold);
+}
+
+.site-footer .footer-social > strong,
+.site-footer .footer-social > a {
+  align-self: flex-start;
+  margin: 0;
+}
+
+.site-footer .instagram-social-link,
+.site-footer .youtube-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.site-footer .instagram-social-link svg,
+.site-footer .youtube-social-link svg {
+  flex-shrink: 0;
+}
+
+.site-footer .footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.radio-section {
+  position: relative;
+  min-height: 480px;
+  padding: 100px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #f8f7f3;
+  background:
+    linear-gradient(rgba(8,8,8,.82), rgba(8,8,8,.94)),
+    url("/images/worship-stage-01.webp") center 45% / cover no-repeat;
+}
+
+.radio-content {
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.radio-content h2 {
+  margin: 25px 0;
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1.1;
+}
+
+.radio-content p {
+  color: #c5c0b5;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.radio-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d6ad35;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 28px;
+}
+
+.radio-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d6ad35;
+  box-shadow: 0 0 10px #d6ad35;
+}
+
+.radio-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 17px 32px;
+  background: #d6ad35;
+  color: #080808;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.radio-button:hover {
+  background: #f1d16c;
+  transform: translateY(-3px);
+}
+
+.radio-content small {
+  margin-top: 18px;
+  color: #aaa69b;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .radio-section {
+    min-height: 420px;
+    padding: 75px 6%;
+  }
+}
+
+/* DDM RADIO - visual refinado */
+
+.radio-section .radio-content {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  gap: 0;
+}
+
+.radio-section .radio-content h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(46px, 6vw, 76px);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 28px 0 18px;
+  color: #f8f7f3;
+}
+
+.radio-section .radio-content p {
+  margin: 0 0 32px;
+  font-size: 16px;
+}
+
+.radio-section .radio-status {
+  margin-bottom: 28px;
+}
+
+.radio-section .radio-button {
+  gap: 14px;
+  min-width: 210px;
+  margin-bottom: 18px;
+}
+
+.radio-section .radio-content small {
+  display: block;
+  margin-top: 0;
+  line-height: 1.6;
+}
+
+
+.radio-section .radio-button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* RESPONSIVE LAYOUTS */
+@media (max-width: 760px) {
+  .about-section {
+    grid-template-columns: 1fr;
+    padding: 75px 7%;
+    gap: 35px;
+  }
+
+  .about-image {
+    height: 350px;
+  }
+
+  .ministry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ministry-card {
+    min-height: 230px;
+  }
+
+  .services,
+  .ministries-section {
+    padding: 75px 7%;
+  }
+
+  .visit-section {
+    padding: 80px 7%;
+  }
+
+  .site-footer .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+  }
+
+  .site-footer .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 650px) {
+  .service-days-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 35px;
+  }
+
+  .instagram-section {
+    padding: 60px 22px;
+  }
+
+  .instagram-section .footer-social {
+    grid-template-columns: 1fr;
+  }
+
+  .instagram-section .footer-social > a {
+    min-height: 100px;
+    padding: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .online-times {
+    grid-template-columns: 1fr;
+  }
+
+  .radio-section {
+    min-height: 420px;
+    padding: 75px 6%;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-footer .footer-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero h1 {
+    font-size: 52px;
+  }
+
+  .hero-content > p {
+    font-size: 13px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-bottom span:first-child {
+    max-width: 100px;
+  }
+}
+
+/* MINISTRIES - ASYMMETRIC LAYOUT */
+
+.ministries-section .ministry-grid {
+  display: grid !important;
+  grid-template-columns: 1.2fr 0.8fr !important;
+  grid-template-rows: repeat(2, 250px) !important;
+  gap: 20px !important;
+}
+
+.ministries-section .ministry-card:first-child {
+  grid-column: 1 !important;
+  grid-row: 1 / 3 !important;
+}
+
+.ministries-section .ministry-card:nth-child(2) {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+}
+
+.ministries-section .ministry-card:nth-child(3) {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+}
+
+@media (max-width: 760px) {
+  .ministries-section .ministry-grid {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto !important;
+  }
+
+  .ministries-section .ministry-card {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    min-height: 280px !important;
+  }
+}
+
+
+/* DDM CHURCH - FOUR PILLARS */
+
+.church-pillars {
+  max-width: 1250px;
+  margin: 110px auto 0;
+  padding-top: 75px;
+  border-top: 1px solid rgba(214, 173, 53, .3);
+}
+
+.pillars-heading {
+  max-width: 750px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.pillars-heading .eyebrow {
+  justify-content: center;
+}
+
+.pillars-heading h2 {
+  margin-top: 22px;
+  color: #171612;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.2;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.pillar-card {
+  position: relative;
+  padding: 38px 35px;
+  background: #eeece6;
+  border: 1px solid rgba(214, 173, 53, .25);
+  transition: transform .3s ease, border-color .3s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-5px);
+  border-color: #d6ad35;
+}
+
+.pillar-number {
+  color: #a68120;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.pillar-card h3 {
+  margin: 22px 0 15px;
+  color: #171612;
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+}
+
+.pillar-card p {
+  color: #625f58;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.pillar-line {
+  display: block;
+  width: 45px;
+  height: 2px;
+  margin-top: 25px;
+  background: #d6ad35;
+}
+
+@media (max-width: 650px) {
+  .church-pillars {
+    margin-top: 75px;
+    padding-top: 55px;
+  }
+
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pillar-card {
+    padding: 30px 25px;
+  }
+}
+
+
+/* DDM - REFINED PILLARS SECTION */
+
+.ministries-section .church-pillars {
+  max-width: 1250px;
+  margin: 110px auto 0;
+  padding: 80px 0 20px;
+  border-top: 1px solid rgba(214, 173, 53, .35);
+}
+
+.ministries-section .pillars-heading {
+  max-width: 780px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.ministries-section .pillars-heading .eyebrow {
+  display: flex;
+  justify-content: center;
+  color: #a68120;
+}
+
+.ministries-section .pillars-heading h2 {
+  margin: 22px 0 0;
+  color: #171612;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.2;
+}
+
+.ministries-section .pillars-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 24px;
+}
+
+.ministries-section .pillar-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 42px;
+  min-height: 290px;
+  background: #fffefa;
+  border: 1px solid rgba(214, 173, 53, .3);
+  border-bottom: 3px solid #d6ad35;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.ministries-section .pillar-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,.07);
+}
+
+.ministries-section .pillar-number {
+  color: #a68120;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.ministries-section .pillar-card h3 {
+  margin: 25px 0 15px;
+  color: #171612;
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  line-height: 1.25;
+}
+
+.ministries-section .pillar-card p {
+  margin: 0;
+  color: #625f58;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.ministries-section .pillar-line {
+  display: block;
+  width: 45px;
+  height: 2px;
+  margin-top: auto;
+  padding-top: 0;
+  background: #d6ad35;
+}
+
+@media (max-width: 650px) {
+  .ministries-section .church-pillars {
+    margin-top: 70px;
+    padding-top: 55px;
+  }
+
+  .ministries-section .pillars-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ministries-section .pillar-card {
+    min-height: auto;
+    padding: 30px 25px;
+  }
+}
+
+
+/* =========================================
+   DDM CHILDREN'S MINISTRY
+   ========================================= */
+
+.children-ministry {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1250px;
+  margin: 110px auto 0;
+  padding: 85px 0 30px;
+  border-top: 1px solid rgba(214, 173, 53, .3);
+}
+
+/* Section heading */
+.children-ministry .children-heading {
+  width: 100%;
+  margin: 0 0 48px;
+  text-align: center;
+}
+
+.children-ministry .children-heading .eyebrow {
+  display: flex;
+  justify-content: center;
+}
+
+.children-ministry .children-heading h2 {
+  max-width: 900px;
+  margin: 22px auto 0;
+  color: #171612;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.15;
+}
+
+/* Photo and video side by side */
+.children-ministry .children-media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 25px;
+  width: 100%;
+  margin: 0;
+}
+
+.children-ministry .children-image,
+.children-ministry .children-video {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 480px;
+  overflow: hidden;
+  background: #080808;
+}
+
+.children-ministry .children-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.children-ministry .children-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #080808;
+}
+
+/* Media labels */
+.children-ministry .children-image-label {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 22px;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .85));
+  font-size: 11px;
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+
+.children-ministry .children-video-label {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 10px 14px;
+  color: #fff;
+  background: rgba(8, 8, 8, .75);
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  pointer-events: none;
+}
+
+/* Description below the media */
+.children-ministry .children-content {
+  width: 100%;
+  max-width: 1050px;
+  margin: 45px auto 0;
+}
+
+.children-ministry .children-content p {
+  margin: 0 0 22px;
+  color: #625f58;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.children-ministry .children-tagline {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 2px solid #d6ad35;
+  color: #a68120;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  line-height: 1.8;
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+  .children-ministry {
+    margin-top: 75px;
+    padding-top: 60px;
+  }
+
+  .children-ministry .children-heading {
+    margin-bottom: 32px;
+  }
+
+  .children-ministry .children-media-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .children-ministry .children-image,
+  .children-ministry .children-video {
+    height: 400px;
+  }
+
+  .children-ministry .children-content {
+    margin-top: 30px;
+  }
 }
