@@ -1614,3 +1614,62 @@ button {
     justify-self: stretch !important;
   }
 }
+
+/* PASTOR CONTACT */
+.pastor-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  margin: 45px auto 20px;
+}
+
+.pastor-contact h3 {
+  margin: 0;
+}
+
+.pastor-phone {
+  display: block;
+  color: #d6ad35;
+  font-size: 28px;
+  font-weight: 600;
+  text-decoration: none;
+  margin: 5px 0;
+}
+
+.pastor-whatsapp {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 16px 28px;
+  background: #d6ad35;
+  color: #080808;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  transition: .3s ease;
+}
+
+.pastor-whatsapp span {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.pastor-whatsapp:hover {
+  background: #f0cc62;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 760px) {
+  .pastor-phone {
+    font-size: 25px;
+  }
+
+  .pastor-whatsapp {
+    width: 90%;
+    max-width: 320px;
+  }
+}

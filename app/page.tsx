@@ -559,6 +559,7 @@ export default function Home() {
 
 
 
+
       <section className="visit-section" id="contact">
         <span className="eyebrow">{t.label}</span>
 
@@ -575,39 +576,62 @@ export default function Home() {
         </p>
 
         <div className="online-contact">
-
-          <div className="online-contact">
-            <div className="online-heading">
-              <span className="online-icon">✦</span>
-              <strong>
-                {language === "en" ? "ONLINE CHURCH SERVICES" : "CULTOS ONLINE"}
-              </strong>
-              <span>
-                {language === "en" ? "Every Tuesday & Saturday" : "Todas as terças e sábados"}
-              </span>
-            </div>
-
-            <div className="online-times">
-              <div>
-                <strong>6:30 PM</strong>
-                <span>Orlando, Florida</span>
-              </div>
-
-              <div>
-                <strong>8:30 PM</strong>
-                <span>Brasília, Brazil</span>
-              </div>
-            </div>
-
-            <small>
+          <div className="online-heading">
+            <span className="online-icon">✦</span>
+            <strong>
+              {language === "en" ? "ONLINE CHURCH SERVICES" : "CULTOS ONLINE"}
+            </strong>
+            <span>
               {language === "en"
-                ? "Google Meet link shared by the pastor before each service."
-                : "O link do Google Meet é enviado pelo pastor antes de cada culto."}
-            </small>
+                ? "Every Tuesday & Saturday"
+                : "Todas as terças e sábados"}
+            </span>
           </div>
 
+          <div className="online-times">
+            <div>
+              <strong>6:30 PM</strong>
+              <span>Orlando, Florida</span>
+            </div>
+
+            <div>
+              <strong>8:30 PM</strong>
+              <span>Brasília, Brazil</span>
+            </div>
+          </div>
+
+          <small>
+            {language === "en"
+              ? "Google Meet link shared by the pastor before each service."
+              : "O link do Google Meet é enviado pelo pastor antes de cada culto."}
+          </small>
+        </div>
+
+        <div className="pastor-contact">
+          <span className="eyebrow">
+            {language === "en" ? "NEED MORE INFORMATION?" : "PRECISA DE MAIS INFORMAÇÕES?"}
+          </span>
+
+          <h3>
+            {language === "en" ? "CONTACT US" : "FALE CONOSCO"}
+          </h3>
+
+          <a href="tel:+16892268747" className="pastor-phone">
+            (689) 226-8747
+          </a>
+
+          <a
+            href="http://wa.link/nnis6v"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pastor-whatsapp"
+          >
+            <span>WHATSAPP</span>
+            {language === "en" ? "CONTACT US" : "FALE CONOSCO"} ↗
+          </a>
         </div>
       </section>
+
 
 
 
